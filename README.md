@@ -31,7 +31,7 @@
 | 프론트엔드 | React 19, TypeScript 7, Vite 8, React Router |
 | 영상 합성 | FFmpeg 필터 그래프(Node 렌더러) — drawtext·ASS 자막, 점프컷, 크롭·펀치인 |
 | 인프라 | Docker Compose(api · worker · web/nginx · Caddy HTTPS), 무중단에 가까운 배포 스크립트와 자동 되돌리기, `.env` 한 줄로 결제 없는 데모로 바꾸는 포트폴리오 모드 |
-| 품질 | pytest 1,312개 · Vitest 593개 · Playwright E2E 68개, GitHub Actions CI(E2E까지 리눅스에서), ruff · oxlint · pyright |
+| 품질 | pytest 1,313개 · Vitest 593개 · Playwright E2E 68개, GitHub Actions CI(E2E까지 리눅스에서), ruff · oxlint · pyright |
 
 규모: 백엔드 약 5.8만 줄(395개 파일), 프론트엔드 약 2.9만 줄(234개 파일), 시험 코드 약 3.8만 줄. 2026-08-24부터 커밋 380여 개.
 
