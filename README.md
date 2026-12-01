@@ -159,7 +159,7 @@ GitHub Actions CI가 리눅스에서 백엔드(ruff·pytest)·프론트엔드(ox
 
 | 문제 | 원인 | 해결 |
 |---|---|---|
-| 같은 클립을 두 번 자르면 ID 중복 | 새 ID를 `원래ID_b2`처럼 한 가지 규칙으로만 만들어 두 번째 자를 때 이미 쓰인 이름과 겹침 | 쓰인 ID를 보고 빈 번호가 나올 때까지 올리고, 두 번 자르는 경우를 백엔드·프론트 시험으로 고정 ([split.py](code/backend/app/ai/commands/split.py), [autoEdit.ts](code/frontend/src/features/timeline/autoEdit.ts)) |
+| 같은 클립을 두 번 자르면 ID 중복 | 조각 ID를 `원래ID_cut2`처럼 한 가지 규칙으로만 만들어 두 번째 자를 때 이미 쓰인 이름과 겹침 | 쓰인 ID를 보고 빈 번호가 나올 때까지 올리고([autoEdit.ts](code/frontend/src/features/timeline/autoEdit.ts) `clipPieces`), 두 번 자르는 경우를 시험으로 고정([autoEdit.test.ts](code/frontend/src/features/timeline/autoEdit.test.ts)) |
 | 에이전트 작업이 실행되지 않고 넘어감 | 스케줄러는 실행기가 있을 때만 실행하는데 런타임이 실행기를 연결하지 않음 | `task_executor.py`를 추가해 연결. 쇼츠 생성·렌더를 두 번 돌리지 않도록 기록·재시도만 맡김 ([task_executor.py](code/backend/app/agent/runtime/task_executor.py)) |
 | 배포 뒤 사이트 전체가 502 | api 컨테이너만 다시 만들면 nginx가 옛 IP를 계속 씀 | Docker DNS(`resolver 127.0.0.11`)와 변수 `proxy_pass`로 10초마다 다시 찾게 함 |
 | GitHub CI가 40번 연속 실패 | 실행 권한, venv 경로, `pytest` 모듈 경로, Windows 전용 시험, drawtext 없는 ffmpeg — 다섯 가지가 겹침 | 하나씩 재현해 고치고 리눅스에서 전부 통과 |
@@ -209,7 +209,7 @@ AI 키를 넣지 않아도 대체 경로로 모든 화면을 써 볼 수 있습�
 | [`backend/app/agent/runtime/task_executor.py`](code/backend/app/agent/runtime/task_executor.py) | 에이전트 기본 실행기 — 같은 영상을 두 번 만들지 않게 기록·재시도만 |
 | [`backend/app/ai/providers/factory.py`](code/backend/app/ai/providers/factory.py) · [`vision_provider/factory.py`](code/backend/app/ai/vision/vision_provider/factory.py) | AI·Vision 공급자 선택과 키가 없을 때 규칙 기반 대체 |
 | [`backend/app/models/vision_schemas.py`](code/backend/app/models/vision_schemas.py) | 장면 분석 결과 형식(라벨·객체·감정·하이라이트 점수) |
-| [`backend/app/ai/commands/split.py`](code/backend/app/ai/commands/split.py) · [`frontend/src/features/timeline/autoEdit.ts`](code/frontend/src/features/timeline/autoEdit.ts) | 클립 자르기 명령과 겹치지 않는 새 클립 ID |
+| [`frontend/src/features/timeline/autoEdit.ts`](code/frontend/src/features/timeline/autoEdit.ts) · [`autoEdit.test.ts`](code/frontend/src/features/timeline/autoEdit.test.ts) | 무음·장면 자동 자르기와 겹치지 않는 새 클립 ID, 두 번 잘라도 ID가 겹치지 않는지 확인하는 시험 |
 | [`backend/app/auth/auth_service.py`](code/backend/app/auth/auth_service.py) | 가입·로그인·재발급·기기별/전체 로그아웃, 이메일 정규화, 비밀번호 재설정 때 로그인 잠금 풀기 |
 | [`backend/app/security/rate_limit.py`](code/backend/app/security/rate_limit.py) | IP별 요청 제한, 무거운 작업 동시 실행 제한, 시간당 한도(슬라이딩 창, 한글 안내 + `Retry-After`) |
 | [`backend/app/security/resource_ownership.py`](code/backend/app/security/resource_ownership.py) | 작업·렌더·미디어 소유권 확인(남의 것은 404) |

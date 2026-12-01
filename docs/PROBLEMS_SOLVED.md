@@ -118,8 +118,8 @@
 ## 10. 같은 클립을 두 번 자르면 클립 ID가 중복
 
 - **문제:** 자동 편집(무음 자르기)이나 AI 분할 명령으로 같은 클립을 두 번 자르면, 새로 생긴 조각이 이미 있는 클립과 같은 ID를 받았습니다. 같은 ID가 둘이면 선택·삭제·되돌리기가 엉뚱한 클립에 걸립니다.
-- **원인:** 새 ID를 `원래ID_b2`, `원래ID_cut2`처럼 한 가지 규칙으로만 만들어, 두 번째 자를 때 첫 번째 결과와 이름이 겹쳤습니다.
-- **해결:** 프로젝트에 이미 쓰인 ID 목록을 보고 비어 있는 번호가 나올 때까지 번호를 올리도록 바꿨습니다(백엔드 [split.py](../code/backend/app/ai/commands/split.py), 프론트 [autoEdit.ts](../code/frontend/src/features/timeline/autoEdit.ts)). 두 번 자르는 경우를 양쪽 시험으로 고정했습니다.
+- **원인:** 조각 ID를 `원래ID_cut2`처럼 한 가지 규칙으로만 만들어, 두 번째 자를 때 첫 번째 결과와 이름이 겹쳤습니다.
+- **해결:** 프로젝트에 이미 쓰인 ID 목록을 보고 비어 있는 번호가 나올 때까지 번호를 올리도록 바꿨습니다([autoEdit.ts](../code/frontend/src/features/timeline/autoEdit.ts)의 `clipPieces`). 같은 클립을 장면 자르기·무음 자르기로 두 번씩 자른 뒤 ID가 모두 다른지 시험으로 고정했습니다([autoEdit.test.ts](../code/frontend/src/features/timeline/autoEdit.test.ts)). 처음에는 서버 쪽 분할 코드도 함께 고쳤지만, 편집을 브라우저가 맡게 되면서 쓰지 않는 서버 편집 코드는 정리해 지웠습니다.
 
 ## 11. 에이전트 작업이 실제로 실행되지 않고 넘어감
 
