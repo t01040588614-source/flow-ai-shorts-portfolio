@@ -26,7 +26,7 @@ ZIP_PREFIX = "backup_"
 PRE_RESTORE_PREFIX = "pre_restore_"
 _SQLITE_MAGIC = b"SQLite format 3\x00"
 
-README_TEXT = """Flow backend env/DB backup
+README_TEXT = """Oni backend env/DB backup
 ===========================
 
 This zip is a portable snapshot of secrets and SQLite state.

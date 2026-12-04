@@ -2,6 +2,7 @@ import { isAudioAsset } from './assetClip'
 import { clipSourceStart, clipSpeed } from './clipPlayback'
 import { AUDIO_TYPES, mediaFileName, VISUAL_TYPES, xmlEscape } from './premiereXml'
 import type { TimelineAsset, TimelineClip, TimelineProject } from './types'
+import { editError } from './i18n/editErrors'
 
 /**
  * Timeline → FCPXML 1.10 for Final Cut Pro (File > Import > XML). Everything hangs off one
@@ -87,20 +88,20 @@ export function buildFcpXml(project: TimelineProject): FcpXmlResult {
   }
 
   if (project.timeline.clips.some((clip) => clip.asset && clipSpeed(clip) !== 1)) {
-    warnings.push('속도를 바꾼 클립은 원래 속도로 들어갑니다. 파이널컷에서 속도를 다시 맞춰 주세요.')
+    warnings.push(editError('fcpSpeedWarning'))
   }
   if (project.timeline.clips.some((clip) => clip.type === 'subtitle' || clip.type === 'text')) {
-    warnings.push('자막은 FCPXML에 들어가지 않습니다. SRT 자막을 함께 가져오세요.')
+    warnings.push(editError('fcpCaptionWarning'))
   }
 
   const { width, height } = project.meta
-  const name = xmlEscape(project.meta.name || 'Flow')
+  const name = xmlEscape(project.meta.name || 'Oni')
   const total = time(Math.round(project.meta.duration * fps), fps)
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE fcpxml>\n<fcpxml version="1.10"><resources>' +
     `<format id="r1" name="FFVideoFormat${height}p${fps}" frameDuration="1/${fps}s" width="${width}" height="${height}"/>` +
     `${res.lines.join('')}</resources>` +
-    `<library><event name="Flow"><project name="${name}">` +
+    `<library><event name="Oni"><project name="${name}">` +
     `<sequence format="r1" duration="${total}" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">` +
     `<spine><gap name="Gap" offset="0s" start="0s" duration="${total}">${clips.join('')}</gap></spine>` +
     '</sequence></project></event></library></fcpxml>\n'
